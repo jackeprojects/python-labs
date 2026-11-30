@@ -1,4 +1,5 @@
 import sklearn
+from sklearn.linear_model import LinearRegression
 import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
@@ -53,3 +54,28 @@ print(df.groupby("district")["price_kr"].mean().sort_values(ascending=False))
 # d) Supervised Regression - previous deliveries would have time of delivery
 # e) Supervised Classification - would be fed with examples labeled cat/dog
 # f) Unsupervised - data doesn't have (y)
+
+
+# 7. Make a scatter plot with area_m2 on x-axis and price_kr on y-axis. What do you see?
+fig, ax = plt.subplots(figsize=(8, 5))
+
+ax.scatter(data=df, x="area_m2", y="price_kr")
+
+ax.set_title("Bigger apartments cost more")
+ax.set_xlabel("Area (m$^2$)")
+ax.set_ylabel("Price (kr)")
+
+fig.savefig(DATA / "scatter_plot.png", dpi=150)
+
+# I see dots going from bottom left to top right, with a large spread,
+# which means the larger the area (m^2), the higher the price
+
+
+# 8.
+model = LinearRegression()
+model.fit(df[["area_m2"]], df["price_kr"])
+print(model.coef_)
+print(model.intercept_)
+
+# 38 172 kr, prediction of price increase for every added m^2
+# 494 309 kr, prediction of price_kr when m^2 = 0
