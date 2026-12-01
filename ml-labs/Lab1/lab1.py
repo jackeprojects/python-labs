@@ -79,3 +79,23 @@ print(model.intercept_)
 
 # 38 172 kr, prediction of price increase for every added m^2
 # 494 309 kr, prediction of price_kr when m^2 = 0
+
+
+# 9. Use the model to predict the price of a 70 m^2 apartment
+print(model.predict(pd.DataFrame({"area_m2": [70]})))
+
+# 3 166 355 kr, prediction of price_kr when m^2 is 70
+
+
+# 10. Predict the price of three apartments, in one call, with 30, 70, and 120 m^2
+# Does the difference between them match the coefficient?
+print(model.predict(pd.DataFrame({"area_m2" : [30, 70, 120]})))
+
+# 1 639 472 kr, prediction of price_kr when m^2 is 30
+# 3 166 355 kr, prediction of price_kr when m^2 is 70
+# 5 074 959 kr, prediction of price_kr when m^2 is 120
+
+# yes, it matches coefficient
+# 3 166 355 - 1 639 472 = 1 526 883
+# 70 - 30 = 40
+# 38 172 * 40 = 1 526 880
