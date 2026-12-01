@@ -99,3 +99,16 @@ print(model.predict(pd.DataFrame({"area_m2" : [30, 70, 120]})))
 # 3 166 355 - 1 639 472 = 1 526 883
 # 70 - 30 = 40
 # 38 172 * 40 = 1 526 880
+
+
+# 11. Train a new model with two features, area_m2 and distance_center_km
+# Predict 70 m^2 apartments, one with distance_center_km 1, and the other with 8
+new_model = LinearRegression()
+new_model.fit(df[["area_m2", "distance_center_km"]], df["price_kr"])
+print(new_model.predict(pd.DataFrame({"area_m2": [70], "distance_center_km": [1]})))
+print(new_model.predict(pd.DataFrame({"area_m2": [70], "distance_center_km": [8]})))
+
+# 3 502 956 kr, is the prediction of price_kr when m^2 is 70 and distance_center_km is 1
+# 2 714 094 kr, is the prediction of price_kr when m^2 is 70 and distance_center_km is 8
+# 3 502 956 - 2 714 094 = 788 862
+# the apartment with 8km distance from center is 788 862 kr cheaper than the one with 1km
