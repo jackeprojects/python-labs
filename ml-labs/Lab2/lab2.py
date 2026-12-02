@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.tree import DecisionTreeClassifier, export_text
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -97,3 +98,23 @@ print(logreg_model.predict(Xc_test.head()))
 # second value is risk the customer leaves
 # prediction is that all customers stay (0,0,0,0,0)
 # prediction is 1 when second value is above 0.5
+
+
+# 9. Train a DecisionClassifier on the same data
+# Compare its accuracy with the logistic regression
+dectree_model = DecisionTreeClassifier(max_depth=3, random_state=42)
+dectree_model.fit(Xc_train, yc_train)
+
+print(dectree_model.score(Xc_test, yc_test))
+
+# accuracy is 0.855
+# which is almost the same as the LogisticRegression model
+
+
+# 10. Print tree as text with export_text
+# Which feature does the tree ask about first?
+# Does that make sense for a webshop?
+print(export_text(dectree_model, feature_names=list(Xc.columns)))
+
+# Days since last order <= 185.50
+# It makes sense since 185 days of no purchase could be a sign of leaving
