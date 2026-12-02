@@ -5,6 +5,7 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.tree import DecisionTreeClassifier, export_text
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
+from sklearn.neighbors import KNeighborsClassifier
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -140,3 +141,19 @@ print((churn.groupby("group")[["orders_last_year", "avg_order_value", "churned"]
 # group 2 is the group that spends the most
 # the group that orders the least (group 0)
 # is also the group that churns most
+
+
+# 12. Try KNeighborsClassifier with 1, 5 and 15
+# Print the accuracy for each, which k is the best?
+for k in [1, 5, 15]:
+    knc = KNeighborsClassifier(k)
+    knc.fit(Xc_train, yc_train)
+    print(knc.score(Xc_test, yc_test))
+
+# 1 = 0.745
+# 5 = 0.83
+# 15 = 0.83
+
+# 5 or 15 is the best out of these 3
+# since those 2 have same accuracy
+# But the other models did it better
