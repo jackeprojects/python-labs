@@ -3,6 +3,8 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -118,3 +120,23 @@ print(export_text(dectree_model, feature_names=list(Xc.columns)))
 
 # Days since last order <= 185.50
 # It makes sense since 185 days of no purchase could be a sign of leaving
+
+
+# 11. Use Kmeans to find 3 groups of customer using,
+# orders_last_year, avg_order_value. Scale them with StandardScaler
+# Add the group as new column and print average of each group
+scaled = StandardScaler().fit_transform(churn[["orders_last_year", "avg_order_value"]])
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
+
+churn["group"] = kmeans.fit_predict(scaled)
+
+print((churn.groupby("group")[["orders_last_year", "avg_order_value", "churned"]]).mean())
+# group 0: (5.6 orders/y), 456 kr, 21% churned
+# group 1: (11.1 orders/y), 460 kr avg, 10% churned
+# group 2: (7.8 orders/y), 960 kr, 15% churned
+
+# group 0 is the group that orders the least
+# group 1 is the group that orders the most
+# group 2 is the group that spends the most
+# the group that orders the least (group 0)
+# is also the group that churns most
