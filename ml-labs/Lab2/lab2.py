@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -68,3 +68,32 @@ print(model.predict(new_apartment))
 # 6. On churn.csv, how many customers churned? and how many stayed?
 print(churn["churned"].value_counts())
 # 166 customers churned while 834 stayed
+
+
+# 7. X is all columns except customer_id and churned
+# y is churned, split and train a LogisticRegression
+# Print the accuracy on test data
+Xc = churn.drop(columns=["customer_id", "churned"])
+yc = churn["churned"]
+
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.2, random_state=42, stratify=yc
+)
+
+logreg_model = LogisticRegression(max_iter=1000)
+logreg_model.fit(Xc_train, yc_train)
+
+print(logreg_model.score(Xc_test, yc_test))
+
+# accuracy is 0.86
+
+
+# 8. Print predict_proba and predict for first 5 customers
+# What do the two numbers in each row mean
+print(logreg_model.predict_proba(Xc_test.head()))
+print(logreg_model.predict(Xc_test.head()))
+
+# first value in probability is chance the customer stays
+# second value is risk the customer leaves
+# prediction is that all customers stay (0,0,0,0,0)
+# prediction is 1 when second value is above 0.5
