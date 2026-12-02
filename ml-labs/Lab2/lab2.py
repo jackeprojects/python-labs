@@ -40,3 +40,31 @@ print(pd.Series(model.coef_, index=X.columns))
 
 # a balcony adds 146 376 kr
 # an extra km from the center lowers price by 108 987
+
+
+# 5. Predict the price of a new apartment with,
+# 65 m^2, 3 rooms, floor 2, built 1995, in Luthagen,
+# 1.8km from centre, with balcony, fee 3500kr
+new_apartment = pd.DataFrame({
+                    "area_m2": [65],
+                    "rooms": [3],
+                    "floor": [2],
+                    "year_built": [1995],
+                    "distance_center_km": [1.8],
+                    "balcony": [1],
+                    "monthly_fee_kr": [3500],
+                    "district_Centrum": [0],
+                    "district_Eriksberg": [0],
+                    "district_Gottsunda": [0],
+                    "district_Luthagen": [1],
+                    "district_Sävja": [0],
+                })
+
+print(model.predict(new_apartment))
+
+# the model predicts that it would cost about 3 296 615 kr
+
+
+# 6. On churn.csv, how many customers churned? and how many stayed?
+print(churn["churned"].value_counts())
+# 166 customers churned while 834 stayed
