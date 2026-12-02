@@ -1,6 +1,7 @@
 from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
 
 DATA = Path(__file__).parent
 apartments = pd.read_csv(DATA / "apartments.csv")
@@ -22,3 +23,20 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 print(len(X_train))
 print(len(X_test))
+
+
+# 3. Train a model on the training data
+# Print the R^2 score on the test data
+model = LinearRegression()
+model.fit(X_train, y_train)
+print(model.score(X_test, y_test))
+
+# score is 0.932
+
+
+# 4. Print each coefficient next to its column name.
+# How much does a balcony add? And one extra km from the centre?
+print(pd.Series(model.coef_, index=X.columns))
+
+# a balcony adds 146 376 kr
+# an extra km from the center lowers price by 108 987
