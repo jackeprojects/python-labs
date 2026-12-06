@@ -5,7 +5,9 @@ from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import confusion_matrix, recall_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 DATA = Path(__file__).parent
 digits = load_digits()
@@ -91,3 +93,61 @@ print(neural_network.n_iter_)
 
 # the loss drops a lot at the start and then becomes flat
 # the model trained 353 epochs
+
+
+# 7. Show the first test image that the network gets wrong
+# Print the real digits and the network's guess
+# Would you have guessed right?
+prediction = neural_network.predict(X_test_scaled)
+for i, guess in enumerate(prediction):
+    if guess != y_test[i]:
+        break
+
+plt.imshow(X_test[i].reshape(8, 8), cmap="Greys")
+plt.savefig(DATA / "wrong_guess.png")
+plt.close()
+
+print(y_test[i])
+print(guess)
+
+# The real digit was 6, and the network guessed 8
+# Yes, looking at the picture i would've guessed correctly (6)
+
+
+# 8. Train MLPClassifier on churn data, without scaling
+# Then in a pipeline with StandardScaler
+# Compare accuracy and recall for churn = 1
+churn_network = MLPClassifier(hidden_layer_sizes=(20,),
+                              max_iter=1000,
+                              random_state=42)
+
+Xc = churn.drop(columns=["customer_id", "churned"])
+yc = churn["churned"]
+
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.2, random_state=42, stratify=yc
+)
+
+churn_network.fit(Xc_train, yc_train)
+print(churn_network.score(Xc_test, yc_test))
+# unscaled accuracy is 0.85
+
+unscaled_pred = churn_network.predict(Xc_test)
+print(recall_score(yc_test, unscaled_pred))
+# unscaled recall is about 0.12
+
+churn_pipeline = make_pipeline(StandardScaler(),
+                               MLPClassifier(hidden_layer_sizes=(20,),
+                                             max_iter=1000,
+                                             random_state=42))
+
+churn_pipeline.fit(Xc_train, yc_train)
+print(churn_pipeline.score(Xc_test, yc_test))
+# scaled accuracy is 0.85
+
+scaled_pred = churn_pipeline.predict(Xc_test)
+print(recall_score(yc_test, scaled_pred))
+# scaled recall is about 0.24
+
+# the scaling didn't change accuracy
+# recall doubles from unscaled to scaled
