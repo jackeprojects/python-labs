@@ -56,3 +56,37 @@ print(confusion_matrix(y_test, prediction))
 # model mixes up 1 and 8 the most (two each way),
 # 0 was guessed as a 4
 # 6 was guessed as an 8
+
+
+# 5. Try different network sizes and print their accuracy
+# Does bigger always mean better?
+for size in [(5,), (20,), (100,), (100, 50)]:
+    nn_model = MLPClassifier(hidden_layer_sizes=size,
+                             max_iter=1000,
+                             random_state=42)
+    nn_model.fit(X_train_scaled, y_train)
+    print(nn_model.score(X_test_scaled, y_test))
+
+# 5 has accuracy of ~0.93
+# 20 has accurazy of ~0.98
+# 100 has accuracy of ~0.98
+# 100, 50 has accurazy of ~0.98
+
+# bigger is not always better.
+# going from 20 to 100 doesn't change the accuracy
+
+
+# 6. Plot how the network learned with "epoch" as x and "loss" as y
+# What happens to the loss over time?
+# How many epochs did it train
+plt.plot(neural_network.loss_curve_)
+plt.xlabel("epoch")
+plt.ylabel("loss")
+
+plt.savefig(DATA / "nn_loss_curve.png")
+plt.close()
+
+print(neural_network.n_iter_)
+
+# the loss drops a lot at the start and then becomes flat
+# the model trained 353 epochs
