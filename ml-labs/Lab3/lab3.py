@@ -15,7 +15,8 @@ churn = pd.read_csv(DATA / "churn.csv")
 print(digits.data.shape)
 print(digits.target[:10])
 plt.imshow(digits.images[0], cmap="Greys")
-plt.show()
+plt.savefig(DATA / "digits.png")
+plt.close()
 
 
 # 2. Split digits, train LogisticRegression, print the accuracy
