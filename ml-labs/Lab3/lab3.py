@@ -151,3 +151,9 @@ print(recall_score(yc_test, scaled_pred))
 
 # the scaling didn't change accuracy
 # recall doubles from unscaled to scaled
+
+
+# 9. For the webshop, to predict churn,
+# should we use logistic regression or a neural network?
+# i would use a logistic regression model since there's not alot of data
+# a neural network model would need more data to accurately predict better
